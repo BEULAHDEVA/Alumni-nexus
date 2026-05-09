@@ -1,17 +1,18 @@
 "use client";
 import { motion, useInView } from "framer-motion";
+import type { Variants } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Sparkles, Users, Calendar, Briefcase, MessageSquare, BarChart3, Star, Brain, Zap, ChevronRight } from "lucide-react";
 
-const fadeUp = { hidden: { opacity: 0, y: 32 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } } };
-const stagger = { show: { transition: { staggerChildren: 0.1 } } };
+const fadeUp: Variants = { hidden: { opacity: 0, y: 32 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } } };
+const stagger: Variants = { show: { transition: { staggerChildren: 0.1 } } };
 
-function Section({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+function Section({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   return (
-    <motion.section ref={ref} variants={stagger} initial="hidden" animate={inView ? "show" : "hidden"} className={className}>
+    <motion.section ref={ref} variants={stagger} initial="hidden" animate={inView ? "show" : "hidden"} className={className} style={style}>
       {children}
     </motion.section>
   );

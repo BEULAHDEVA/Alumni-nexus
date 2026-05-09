@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { Hash, Users, Plus, Search } from "lucide-react";
 import ChatRoom from "@/components/chat/ChatRoom";
-import { MOCK_ALUMNI } from "@/lib/mockData";
+import { useAppData } from "@/lib/useAppData";
 import { getInitials, getAvatarColor } from "@/lib/utils";
 
 const CHAT_ROOMS = [
@@ -15,15 +15,15 @@ const CHAT_ROOMS = [
   { id: "r6", name: "Announcements", type: "ANNOUNCEMENT", memberCount: 12847, unread: 1 },
 ];
 
-const DMS = MOCK_ALUMNI.slice(0, 4).map((a) => ({
-  id: a.id,
-  name: `${a.user.profile.firstName} ${a.user.profile.lastName}`,
-  lastMsg: "Hey! Saw your mentoring request...",
-  unread: Math.floor(Math.random() * 3),
-  online: Math.random() > 0.5,
-}));
-
 export default function ChatPage() {
+  const { data } = useAppData();
+  const dms = data.alumni.slice(0, 4).map((a, index) => ({
+    id: a.id,
+    name: `${a.user.profile.firstName} ${a.user.profile.lastName}`,
+    lastMsg: "Hey! Saw your mentoring request...",
+    unread: index % 3,
+    online: index % 2 === 0,
+  }));
   const [activeRoom, setActiveRoom] = useState(CHAT_ROOMS[0]);
   const [view, setView] = useState<"rooms" | "dms">("rooms");
 
@@ -93,7 +93,7 @@ export default function ChatPage() {
                 <div className="px-2 py-2">
                   <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.25)", fontFamily: "Inter, sans-serif" }}>Direct Messages</span>
                 </div>
-                {DMS.map((dm) => (
+                {dms.map((dm) => (
                   <button key={dm.id} className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-all text-left hover:bg-white/5">
                     <div className="relative">
                       <div className={`w-8 h-8 rounded-full bg-gradient-to-br ${getAvatarColor(dm.name)} flex items-center justify-center text-white text-xs font-bold`}>

@@ -3,16 +3,17 @@ import { motion } from "framer-motion";
 import { Bell, Search, Menu, X, ChevronDown, LogOut, Settings, User, Zap } from "lucide-react";
 import { useAuthStore, useUIStore } from "@/store";
 import { getInitials, getAvatarColor } from "@/lib/utils";
-import { MOCK_NOTIFICATIONS } from "@/lib/mockData";
+import { useAppData } from "@/lib/useAppData";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function Navbar() {
   const { user, logout } = useAuthStore();
   const { toggleSidebar, toggleNotificationPanel, toggleCmdK } = useUIStore();
+  const { data } = useAppData();
   const [profileOpen, setProfileOpen] = useState(false);
   const router = useRouter();
-  const unreadCount = MOCK_NOTIFICATIONS.filter((n) => !n.isRead).length;
+  const unreadCount = data.notifications.filter((n) => !n.isRead).length;
 
   return (
     <nav

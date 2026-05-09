@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { Plus, Calendar, Filter } from "lucide-react";
-import { MOCK_EVENTS } from "@/lib/mockData";
+import { useAppData } from "@/lib/useAppData";
 import EventCard from "@/components/events/EventCard";
 import { useState } from "react";
 import type { EventType } from "@/types";
@@ -9,8 +9,10 @@ import type { EventType } from "@/types";
 const EVENT_TYPES: EventType[] = ["WEBINAR", "REUNION", "TALK", "NETWORKING", "WORKSHOP", "CAREER_FAIR"];
 
 export default function EventsPage() {
+  const { data } = useAppData();
+  const events = data.events;
   const [filter, setFilter] = useState<EventType | "ALL">("ALL");
-  const filtered = filter === "ALL" ? MOCK_EVENTS : MOCK_EVENTS.filter((e) => e.type === filter);
+  const filtered = filter === "ALL" ? events : events.filter((e) => e.type === filter);
 
   return (
     <div className="space-y-6">

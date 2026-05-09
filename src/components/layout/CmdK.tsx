@@ -1,13 +1,14 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
 import { useUIStore } from "@/store";
-import { MOCK_ALUMNI, MOCK_EVENTS, MOCK_JOBS } from "@/lib/mockData";
-import { Search, X, GraduationCap, Calendar, Briefcase } from "lucide-react";
+import { useAppData } from "@/lib/useAppData";
+import { Search, X, Calendar, Briefcase } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
 export default function CmdK() {
   const { cmdKOpen, closeCmdK } = useUIStore();
+  const { data } = useAppData();
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
@@ -15,8 +16,6 @@ export default function CmdK() {
   useEffect(() => {
     if (cmdKOpen) {
       setTimeout(() => inputRef.current?.focus(), 100);
-    } else {
-      setQuery("");
     }
   }, [cmdKOpen]);
 
@@ -32,7 +31,7 @@ export default function CmdK() {
     return () => window.removeEventListener("keydown", handler);
   }, [closeCmdK]);
 
-  const filteredAlumni = MOCK_ALUMNI.filter(
+  const filteredAlumni = data.alumni.filter(
     (a) =>
       query &&
       (a.user.profile.firstName.toLowerCase().includes(query.toLowerCase()) ||
@@ -40,11 +39,11 @@ export default function CmdK() {
         a.branch.toLowerCase().includes(query.toLowerCase()))
   ).slice(0, 3);
 
-  const filteredEvents = MOCK_EVENTS.filter(
+  const filteredEvents = data.events.filter(
     (e) => query && e.title.toLowerCase().includes(query.toLowerCase())
   ).slice(0, 2);
 
-  const filteredJobs = MOCK_JOBS.filter(
+  const filteredJobs = data.jobs.filter(
     (j) =>
       query &&
       (j.title.toLowerCase().includes(query.toLowerCase()) ||

@@ -1,11 +1,13 @@
 "use client";
 import { motion } from "framer-motion";
 import { Plus, Heart, TrendingUp, Users } from "lucide-react";
-import { MOCK_FUNDRAISERS } from "@/lib/mockData";
+import { useAppData } from "@/lib/useAppData";
 import { formatDate, formatNumber } from "@/lib/utils";
 import { useState } from "react";
 
 export default function FundraisingPage() {
+  const { data } = useAppData();
+  const fundraisers = data.fundraisers;
   const [donating, setDonating] = useState<string | null>(null);
   const [amount, setAmount] = useState("500");
 
@@ -40,7 +42,7 @@ export default function FundraisingPage() {
 
       {/* Campaigns */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {MOCK_FUNDRAISERS.map((campaign, i) => {
+        {fundraisers.map((campaign, i) => {
           const progress = Math.min((campaign.raisedAmount / campaign.targetAmount) * 100, 100);
           return (
             <motion.div

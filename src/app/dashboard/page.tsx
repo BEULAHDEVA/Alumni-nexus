@@ -8,7 +8,7 @@ import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell
 } from "recharts";
 import { useAuthStore } from "@/store";
-import { MOCK_KPI, MOCK_ENGAGEMENT, MOCK_ALUMNI, MOCK_EVENTS, MOCK_JOBS, MOCK_SESSIONS, INDUSTRY_DATA } from "@/lib/mockData";
+import { useAppData } from "@/lib/useAppData";
 import KPICard from "@/components/analytics/KPICard";
 import AlumniCard from "@/components/alumni/AlumniCard";
 import EventCard from "@/components/events/EventCard";
@@ -16,6 +16,8 @@ import { formatNumber } from "@/lib/utils";
 
 export default function DashboardPage() {
   const { user } = useAuthStore();
+  const { data } = useAppData();
+  const { alumni, events, sessions, kpi, engagement, industryData } = data;
   const isAdmin = user?.role === "ADMIN";
   const isAlumni = user?.role === "ALUMNI";
 
@@ -46,7 +48,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
         <KPICard
           title="Total Alumni"
-          value={MOCK_KPI.totalAlumni}
+          value={kpi.totalAlumni}
           change={12}
           icon={GraduationCap}
           iconColor="#00D4C8"
@@ -55,7 +57,7 @@ export default function DashboardPage() {
         />
         <KPICard
           title="Verified Alumni"
-          value={MOCK_KPI.verifiedAlumni}
+          value={kpi.verifiedAlumni}
           change={8}
           icon={CheckCircle}
           iconColor="#22C55E"
@@ -64,7 +66,7 @@ export default function DashboardPage() {
         />
         <KPICard
           title="Active Users (7d)"
-          value={MOCK_KPI.activeUsers}
+          value={kpi.activeUsers}
           change={23}
           icon={TrendingUp}
           iconColor="#7C3AED"
@@ -73,7 +75,7 @@ export default function DashboardPage() {
         />
         <KPICard
           title="Mentoring Sessions"
-          value={MOCK_KPI.mentoringSessions}
+          value={kpi.mentoringSessions}
           change={18}
           icon={Users}
           iconColor="#F5A623"
@@ -86,7 +88,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
         <KPICard
           title="Events This Month"
-          value={MOCK_KPI.totalEvents}
+          value={kpi.totalEvents}
           change={5}
           icon={Calendar}
           iconColor="#3B82F6"
@@ -95,7 +97,7 @@ export default function DashboardPage() {
         />
         <KPICard
           title="Active Jobs"
-          value={MOCK_KPI.activeJobs}
+          value={kpi.activeJobs}
           change={15}
           icon={Briefcase}
           iconColor="#EC4899"
@@ -113,9 +115,9 @@ export default function DashboardPage() {
         />
         <KPICard
           title="Funds Raised"
-          value={MOCK_KPI.fundraisingTotal}
+          value={kpi.fundraisingTotal}
           prefix="₹"
-          displayValue={`${formatNumber(MOCK_KPI.fundraisingTotal)}`}
+          displayValue={`${formatNumber(kpi.fundraisingTotal)}`}
           change={42}
           icon={Heart}
           iconColor="#F97316"
@@ -148,7 +150,7 @@ export default function DashboardPage() {
             </div>
           </div>
           <ResponsiveContainer width="100%" height={220}>
-            <AreaChart data={MOCK_ENGAGEMENT}>
+            <AreaChart data={engagement}>
               <defs>
                 <linearGradient id="engagementGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#00D4C8" stopOpacity={0.3} />
@@ -199,7 +201,7 @@ export default function DashboardPage() {
           <ResponsiveContainer width="100%" height={180}>
             <PieChart>
               <Pie
-                data={INDUSTRY_DATA}
+                data={industryData}
                 cx="50%"
                 cy="50%"
                 innerRadius={50}
@@ -207,7 +209,7 @@ export default function DashboardPage() {
                 paddingAngle={3}
                 dataKey="value"
               >
-                {INDUSTRY_DATA.map((entry) => (
+                {industryData.map((entry) => (
                   <Cell key={entry.name} fill={entry.color} />
                 ))}
               </Pie>
@@ -224,7 +226,7 @@ export default function DashboardPage() {
             </PieChart>
           </ResponsiveContainer>
           <div className="space-y-1.5 mt-2">
-            {INDUSTRY_DATA.slice(0, 4).map((d) => (
+            {industryData.slice(0, 4).map((d) => (
               <div key={d.name} className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2">
                   <div className="w-2.5 h-2.5 rounded-full" style={{ background: d.color }} />
@@ -250,7 +252,7 @@ export default function DashboardPage() {
             </button>
           </div>
           <div className="space-y-3">
-            {MOCK_ALUMNI.slice(0, 2).map((a, i) => (
+            {alumni.slice(0, 2).map((a, i) => (
               <AlumniCard key={a.id} alumni={a} index={i} />
             ))}
           </div>
@@ -267,7 +269,7 @@ export default function DashboardPage() {
             </button>
           </div>
           <div className="space-y-3">
-            {MOCK_EVENTS.slice(0, 2).map((e, i) => (
+            {events.slice(0, 2).map((e, i) => (
               <EventCard key={e.id} event={e} index={i} />
             ))}
           </div>
@@ -290,7 +292,7 @@ export default function DashboardPage() {
             </button>
           </div>
           <div className="space-y-3">
-            {MOCK_SESSIONS.map((session, i) => (
+            {sessions.map((session, i) => (
               <motion.div
                 key={session.id}
                 initial={{ opacity: 0, x: -20 }}
@@ -347,3 +349,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+

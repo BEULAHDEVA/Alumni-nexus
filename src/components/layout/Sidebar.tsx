@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard, Users, GraduationCap, Calendar, Briefcase,
   MessageSquare, Heart, BarChart3, Shield, Settings, UserPlus,
-  BookOpen, HeadphonesIcon, ChevronLeft, ChevronRight, Zap,
+  BookOpen, HeadphonesIcon, ChevronLeft, ChevronRight, Zap, FileUp,
 } from "lucide-react";
 import { useAuthStore, useUIStore } from "@/store";
 import { getInitials, getAvatarColor, cn } from "@/lib/utils";
@@ -16,6 +16,7 @@ const NAV_ITEMS = {
     { icon: Users, label: "Mentoring", href: "/dashboard/mentoring" },
     { icon: Calendar, label: "Events", href: "/dashboard/events" },
     { icon: Briefcase, label: "Jobs", href: "/dashboard/jobs" },
+    { icon: FileUp, label: "Document Ranking", href: "/dashboard/candidate-ranking" },
     { icon: MessageSquare, label: "Chat", href: "/dashboard/chat" },
     { icon: Heart, label: "Fundraising", href: "/dashboard/fundraising" },
     { icon: BookOpen, label: "Forum", href: "/dashboard/forum" },
@@ -26,6 +27,7 @@ const NAV_ITEMS = {
     { icon: GraduationCap, label: "My Profile", href: "/dashboard/profile" },
     { icon: Users, label: "Mentoring", href: "/dashboard/mentoring" },
     { icon: Briefcase, label: "Post Jobs", href: "/dashboard/jobs" },
+    { icon: FileUp, label: "Candidate Ranking", href: "/dashboard/candidate-ranking" },
     { icon: Calendar, label: "Events", href: "/dashboard/events" },
     { icon: MessageSquare, label: "Chat", href: "/dashboard/chat" },
     { icon: Users, label: "Network", href: "/dashboard/alumni" },
@@ -38,6 +40,7 @@ const NAV_ITEMS = {
     { icon: GraduationCap, label: "Alumni", href: "/admin/alumni" },
     { icon: Calendar, label: "Events", href: "/admin/events" },
     { icon: Briefcase, label: "Jobs", href: "/admin/jobs" },
+    { icon: FileUp, label: "Candidate Ranking", href: "/dashboard/candidate-ranking" },
     { icon: BookOpen, label: "Newsletters", href: "/admin/newsletters" },
     { icon: MessageSquare, label: "Chat Rooms", href: "/admin/chat" },
     { icon: BarChart3, label: "Analytics", href: "/admin/analytics" },
@@ -51,12 +54,14 @@ const NAV_ITEMS = {
     { icon: GraduationCap, label: "My Profile", href: "/dashboard/profile" },
     { icon: Users, label: "Alumni Network", href: "/dashboard/alumni" },
     { icon: Calendar, label: "Events", href: "/dashboard/events" },
+    { icon: FileUp, label: "Document Ranking", href: "/dashboard/candidate-ranking" },
     { icon: MessageSquare, label: "Chat", href: "/dashboard/chat" },
   ],
   RECRUITER: [
     { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
     { icon: GraduationCap, label: "Talent Pool", href: "/dashboard/alumni" },
     { icon: Briefcase, label: "Job Posts", href: "/dashboard/jobs" },
+    { icon: FileUp, label: "Candidate Ranking", href: "/dashboard/candidate-ranking" },
   ],
   SUPER_ADMIN: [
     { icon: LayoutDashboard, label: "Overview", href: "/dashboard" },

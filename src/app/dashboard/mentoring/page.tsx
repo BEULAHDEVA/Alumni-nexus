@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Plus, Clock, CheckCircle, XCircle, Video, Phone, MessageSquare, Star } from "lucide-react";
-import { MOCK_SESSIONS, MOCK_ALUMNI } from "@/lib/mockData";
+import { useAppData } from "@/lib/useAppData";
 import { useAuthStore } from "@/store";
 import { formatDate, getInitials, getAvatarColor } from "@/lib/utils";
 
@@ -15,11 +15,13 @@ const STATUS_CONFIG = {
 
 export default function MentoringPage() {
   const { user } = useAuthStore();
+  const { data } = useAppData();
+  const { alumni, sessions } = data;
   const [activeTab, setActiveTab] = useState<"sessions" | "mentors" | "request">("sessions");
   const [requestTopic, setRequestTopic] = useState("");
   const [selectedMentor, setSelectedMentor] = useState("");
 
-  const openMentors = MOCK_ALUMNI.filter((a) => a.isOpenToMentor);
+  const openMentors = alumni.filter((a) => a.isOpenToMentor);
 
   return (
     <div className="space-y-6">
@@ -64,7 +66,7 @@ export default function MentoringPage() {
       {/* Sessions Tab */}
       {activeTab === "sessions" && (
         <div className="space-y-4">
-          {MOCK_SESSIONS.map((session, i) => {
+          {sessions.map((session, i) => {
             const status = STATUS_CONFIG[session.status];
             return (
               <motion.div

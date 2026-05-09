@@ -1,16 +1,21 @@
 "use client";
 import { use } from "react";
 import { motion } from "framer-motion";
-import { MOCK_ALUMNI } from "@/lib/mockData";
-import { CheckCircle, MapPin, Building2, GraduationCap, Linkedin, Github, Globe, MessageCircle, Users, Video, ExternalLink } from "lucide-react";
+import { useAppData } from "@/lib/useAppData";
+import { CheckCircle, MapPin, Building2, GraduationCap, Globe, MessageCircle, Users, Video, ExternalLink } from "lucide-react";
 import { getInitials, getAvatarColor } from "@/lib/utils";
 import { useState } from "react";
 
 export default function AlumniProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const alumni = MOCK_ALUMNI.find((a) => a.id === id) || MOCK_ALUMNI[0];
-  const { profile } = alumni.user;
+  const { data } = useAppData();
+  const alumni = data.alumni.find((a) => a.id === id) || data.alumni[0];
   const [activeTab, setActiveTab] = useState("about");
+  if (!alumni) return null;
+  const { profile } = alumni.user;
+  const gradientIndex = alumni.id.charCodeAt(alumni.id.length - 1) % 4;
+  const coverStart = ["#00D4C8", "#0084ff", "#7C3AED", "#F5A623"][gradientIndex];
+  const coverEnd = ["#7C3AED", "#EC4899", "#F5A623", "#22C55E"][gradientIndex];
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
@@ -25,7 +30,7 @@ export default function AlumniProfilePage({ params }: { params: Promise<{ id: st
         <div
           className="h-40 relative"
           style={{
-            background: `linear-gradient(135deg, ${["#00D4C8", "#0084ff", "#7C3AED", "#F5A623"][Math.floor(Math.random() * 4)]}, ${["#7C3AED", "#EC4899", "#F5A623", "#22C55E"][Math.floor(Math.random() * 4)]})`,
+            background: `linear-gradient(135deg, ${coverStart}, ${coverEnd})`,
           }}
         >
           <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 30% 50%, rgba(255,255,255,0.2), transparent 60%)" }} />
@@ -94,12 +99,12 @@ export default function AlumniProfilePage({ params }: { params: Promise<{ id: st
           <div className="flex items-center gap-3 mt-4">
             {profile.linkedinUrl && (
               <a href="#" className="p-2 rounded-lg hover:bg-white/10 transition-all" style={{ color: "#0077B5" }}>
-                <Linkedin size={18} />
+                <ExternalLink size={18} />
               </a>
             )}
             {profile.githubUrl && (
               <a href="#" className="p-2 rounded-lg hover:bg-white/10 transition-all" style={{ color: "rgba(255,255,255,0.6)" }}>
-                <Github size={18} />
+                <ExternalLink size={18} />
               </a>
             )}
             {profile.portfolioUrl && (

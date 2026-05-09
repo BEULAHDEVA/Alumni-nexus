@@ -8,7 +8,7 @@ import {
   Users, TrendingUp, Calendar, Briefcase, GraduationCap,
   CheckCircle, Heart, MessageSquare, Download, Globe, BarChart3
 } from "lucide-react";
-import { MOCK_KPI, MOCK_ENGAGEMENT, MOCK_ALUMNI_GROWTH, INDUSTRY_DATA } from "@/lib/mockData";
+import { useAppData } from "@/lib/useAppData";
 import KPICard from "@/components/analytics/KPICard";
 import { formatNumber } from "@/lib/utils";
 
@@ -32,6 +32,8 @@ const BATCH_DATA = [
 ];
 
 export default function AnalyticsPage() {
+  const { data } = useAppData();
+  const { kpi, engagement, alumniGrowth, industryData } = data;
   return (
     <div className="space-y-8">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-between">
@@ -48,10 +50,10 @@ export default function AnalyticsPage() {
 
       {/* KPIs */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-        <KPICard title="Total Alumni" value={MOCK_KPI.totalAlumni} change={12} icon={GraduationCap} iconColor="#00D4C8" iconBg="rgba(0,212,200,0.15)" index={0} />
-        <KPICard title="Verified" value={MOCK_KPI.verifiedAlumni} change={8} icon={CheckCircle} iconColor="#22C55E" iconBg="rgba(34,197,94,0.15)" index={1} />
-        <KPICard title="Active (30d)" value={MOCK_KPI.activeUsers} change={23} icon={TrendingUp} iconColor="#7C3AED" iconBg="rgba(124,58,237,0.15)" index={2} />
-        <KPICard title="New This Month" value={MOCK_KPI.newRegistrations} change={34} icon={Users} iconColor="#F5A623" iconBg="rgba(245,166,35,0.15)" index={3} />
+        <KPICard title="Total Alumni" value={kpi.totalAlumni} change={12} icon={GraduationCap} iconColor="#00D4C8" iconBg="rgba(0,212,200,0.15)" index={0} />
+        <KPICard title="Verified" value={kpi.verifiedAlumni} change={8} icon={CheckCircle} iconColor="#22C55E" iconBg="rgba(34,197,94,0.15)" index={1} />
+        <KPICard title="Active (30d)" value={kpi.activeUsers} change={23} icon={TrendingUp} iconColor="#7C3AED" iconBg="rgba(124,58,237,0.15)" index={2} />
+        <KPICard title="New This Month" value={kpi.newRegistrations} change={34} icon={Users} iconColor="#F5A623" iconBg="rgba(245,166,35,0.15)" index={3} />
       </div>
 
       {/* Charts Row 1 */}
@@ -61,7 +63,7 @@ export default function AnalyticsPage() {
           <h3 className="font-bold text-lg mb-1" style={{ fontFamily: "Syne, sans-serif" }}>Monthly Active Users</h3>
           <p className="text-xs mb-5" style={{ color: "rgba(255,255,255,0.4)" }}>Platform engagement over 2024</p>
           <ResponsiveContainer width="100%" height={240}>
-            <AreaChart data={MOCK_ENGAGEMENT}>
+            <AreaChart data={engagement}>
               <defs>
                 <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#00D4C8" stopOpacity={0.35} />
@@ -82,14 +84,14 @@ export default function AnalyticsPage() {
           <p className="text-xs mb-4" style={{ color: "rgba(255,255,255,0.4)" }}>Alumni by sector</p>
           <ResponsiveContainer width="100%" height={200}>
             <PieChart>
-              <Pie data={INDUSTRY_DATA} cx="50%" cy="50%" innerRadius={55} outerRadius={85} paddingAngle={3} dataKey="value">
-                {INDUSTRY_DATA.map((e) => <Cell key={e.name} fill={e.color} />)}
+              <Pie data={industryData} cx="50%" cy="50%" innerRadius={55} outerRadius={85} paddingAngle={3} dataKey="value">
+                {industryData.map((e) => <Cell key={e.name} fill={e.color} />)}
               </Pie>
               <Tooltip contentStyle={TOOLTIP_STYLE} formatter={(v) => [`${v}%`]} />
             </PieChart>
           </ResponsiveContainer>
           <div className="space-y-1.5 mt-2">
-            {INDUSTRY_DATA.map((d) => (
+            {industryData.map((d) => (
               <div key={d.name} className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full" style={{ background: d.color }} />
@@ -109,7 +111,7 @@ export default function AnalyticsPage() {
           <h3 className="font-bold text-lg mb-1" style={{ fontFamily: "Syne, sans-serif" }}>Alumni Growth</h3>
           <p className="text-xs mb-5" style={{ color: "rgba(255,255,255,0.4)" }}>Cumulative registrations by year</p>
           <ResponsiveContainer width="100%" height={220}>
-            <AreaChart data={MOCK_ALUMNI_GROWTH}>
+            <AreaChart data={alumniGrowth}>
               <defs>
                 <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#7C3AED" stopOpacity={0.35} />
@@ -143,8 +145,8 @@ export default function AnalyticsPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
         <KPICard title="Events This Month" value={47} change={15} icon={Calendar} iconColor="#3B82F6" iconBg="rgba(59,130,246,0.15)" index={8} />
         <KPICard title="Active Job Posts" value={128} change={22} icon={Briefcase} iconColor="#EC4899" iconBg="rgba(236,72,153,0.15)" index={9} />
-        <KPICard title="Sessions Completed" value={MOCK_KPI.mentoringSessions} change={31} icon={Users} iconColor="#22C55E" iconBg="rgba(34,197,94,0.15)" index={10} />
-        <KPICard title="Funds Raised" value={0} prefix="₹" displayValue={formatNumber(MOCK_KPI.fundraisingTotal)} change={42} icon={Heart} iconColor="#F97316" iconBg="rgba(249,115,22,0.15)" index={11} />
+        <KPICard title="Sessions Completed" value={kpi.mentoringSessions} change={31} icon={Users} iconColor="#22C55E" iconBg="rgba(34,197,94,0.15)" index={10} />
+        <KPICard title="Funds Raised" value={0} prefix="₹" displayValue={formatNumber(kpi.fundraisingTotal)} change={42} icon={Heart} iconColor="#F97316" iconBg="rgba(249,115,22,0.15)" index={11} />
       </div>
 
       {/* Geography placeholder */}
@@ -167,11 +169,11 @@ export default function AnalyticsPage() {
                 { label: "Singapore", count: 450, left: "72%", top: "52%" },
                 { label: "Canada", count: 320, left: "16%", top: "28%" },
                 { label: "Australia", count: 280, left: "78%", top: "68%" },
-              ].map((loc) => (
+              ].map((loc, index) => (
                 <motion.div
                   key={loc.label}
                   animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ repeat: Infinity, duration: 2 + Math.random() * 2 }}
+                  transition={{ repeat: Infinity, duration: 2 + (index % 3) * 0.6 }}
                   className="absolute flex flex-col items-center"
                   style={{ left: loc.left, top: loc.top, transform: "translate(-50%, -50%)" }}
                 >
@@ -220,3 +222,4 @@ export default function AnalyticsPage() {
     </div>
   );
 }
+

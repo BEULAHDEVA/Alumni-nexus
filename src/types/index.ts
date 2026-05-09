@@ -160,3 +160,47 @@ export interface AnalyticsPoint {
   value: number;
   label?: string;
 }
+
+export interface StudentCandidate {
+  id: string;
+  name: string;
+  email: string;
+  rollNumber: string;
+  degree: string;
+  branch: string;
+  year: number;
+  graduationYear: number;
+  gpa: number;
+  skills: string[];
+  interests: string[];
+  projects: number;
+  internships: number;
+  certifications: number;
+  publications: number;
+  hackathons: number;
+  leadershipRoles: number;
+  attendance: number;
+  location: string;
+  documentName?: string;
+  documentSummary?: string;
+  score: number;
+  rank: number;
+  status: "READY" | "REVIEW" | "SHORTLISTED";
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AppData {
+  alumni: AlumniProfile[];
+  events: Event[];
+  jobs: Job[];
+  sessions: MentoringSession[];
+  messages: ChatMessage[];
+  notifications: Notification[];
+  fundraisers: Fundraiser[];
+  kpi: KPIData;
+  engagement: AnalyticsPoint[];
+  alumniGrowth: AnalyticsPoint[];
+  industryData: { name: string; value: number; color: string }[];
+  students: StudentCandidate[];
+}

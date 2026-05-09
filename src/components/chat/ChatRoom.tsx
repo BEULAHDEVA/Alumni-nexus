@@ -1,17 +1,19 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Send, Smile, Paperclip, Mic, MoreVertical, Phone, Video } from "lucide-react";
-import { MOCK_MESSAGES, MOCK_ALUMNI } from "@/lib/mockData";
+import { motion } from "framer-motion";
+import { Send, Smile, Paperclip, MoreVertical, Phone, Video } from "lucide-react";
 import type { ChatMessage } from "@/types";
 import { getInitials, getAvatarColor, timeAgo } from "@/lib/utils";
 import { useAuthStore } from "@/store";
+import { useAppData } from "@/lib/useAppData";
 
 export default function ChatRoom({ roomName = "Batch 2019 Alumni" }: { roomName?: string }) {
-  const [messages, setMessages] = useState<ChatMessage[]>(MOCK_MESSAGES);
+  const { data } = useAppData();
+  const [sentMessages, setSentMessages] = useState<ChatMessage[]>([]);
   const [newMsg, setNewMsg] = useState("");
   const { user } = useAuthStore();
   const bottomRef = useRef<HTMLDivElement>(null);
+  const messages = [...data.messages, ...sentMessages];
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -29,7 +31,7 @@ export default function ChatRoom({ roomName = "Batch 2019 Alumni" }: { roomName?
       isDeleted: false,
       createdAt: new Date().toISOString(),
     };
-    setMessages((prev) => [...prev, msg]);
+    setSentMessages((prev) => [...prev, msg]);
     setNewMsg("");
   };
 
@@ -57,7 +59,7 @@ export default function ChatRoom({ roomName = "Batch 2019 Alumni" }: { roomName?
             <p className="font-semibold text-sm">{roomName}</p>
             <p className="text-xs flex items-center gap-1.5" style={{ color: "#22C55E" }}>
               <span className="w-1.5 h-1.5 rounded-full bg-green-500 inline-block" />
-              {MOCK_ALUMNI.length} members · 3 online
+              {data.alumni.length} members · 3 online
             </p>
           </div>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { Plus, Search } from "lucide-react";
-import { MOCK_JOBS } from "@/lib/mockData";
+import { useAppData } from "@/lib/useAppData";
 import JobCard from "@/components/jobs/JobCard";
 import { useState } from "react";
 import type { JobType } from "@/types";
@@ -9,11 +9,13 @@ import type { JobType } from "@/types";
 const JOB_TYPES: JobType[] = ["FULLTIME", "INTERNSHIP", "CONTRACT", "PARTTIME"];
 
 export default function JobsPage() {
+  const { data } = useAppData();
+  const jobs = data.jobs;
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState<JobType | "ALL">("ALL");
   const [remoteOnly, setRemoteOnly] = useState(false);
 
-  const filtered = MOCK_JOBS.filter((j) => {
+  const filtered = jobs.filter((j) => {
     const q = search.toLowerCase();
     const matchQ = !q || j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q) || j.skills.some((s) => s.toLowerCase().includes(q));
     const matchType = typeFilter === "ALL" || j.type === typeFilter;

@@ -6,7 +6,7 @@ import {
   MessageSquare, BarChart3, Upload, HeadphonesIcon, Shield,
   Settings, Send, ArrowRight
 } from "lucide-react";
-import { MOCK_KPI } from "@/lib/mockData";
+import { useAppData } from "@/lib/useAppData";
 import { formatNumber } from "@/lib/utils";
 
 const ADMIN_CARDS = [
@@ -26,6 +26,8 @@ const ADMIN_CARDS = [
 
 export default function AdminDashboardPage() {
   const router = useRouter();
+  const { data } = useAppData();
+  const { kpi, alumni } = data;
 
   return (
     <div className="space-y-8">
@@ -47,10 +49,10 @@ export default function AdminDashboardPage() {
       {/* Quick Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "Total Alumni", value: formatNumber(MOCK_KPI.totalAlumni), color: "#00D4C8", sub: `${formatNumber(MOCK_KPI.verifiedAlumni)} verified` },
-          { label: "Active (30d)", value: formatNumber(MOCK_KPI.activeUsers), color: "#22C55E", sub: "Platform users" },
-          { label: "New This Month", value: `+${MOCK_KPI.newRegistrations}`, color: "#F5A623", sub: "New registrations" },
-          { label: "Pending Verification", value: "3", color: "#EF4444", sub: "Needs review" },
+          { label: "Total Alumni", value: formatNumber(kpi.totalAlumni), color: "#00D4C8", sub: `${formatNumber(kpi.verifiedAlumni)} verified` },
+          { label: "Active (30d)", value: formatNumber(kpi.activeUsers), color: "#22C55E", sub: "Platform users" },
+          { label: "New This Month", value: `+${kpi.newRegistrations}`, color: "#F5A623", sub: "New registrations" },
+          { label: "Pending Verification", value: alumni.filter((a) => a.verificationStatus !== "VERIFIED").length.toString(), color: "#EF4444", sub: "Needs review" },
         ].map(({ label, value, color, sub }) => (
           <motion.div
             key={label}

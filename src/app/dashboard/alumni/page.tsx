@@ -3,14 +3,15 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Search, Filter, SlidersHorizontal, Grid, List, MapPin, X } from "lucide-react";
 import AlumniCard from "@/components/alumni/AlumniCard";
-import { MOCK_ALUMNI } from "@/lib/mockData";
-import type { AlumniProfile } from "@/types";
+import { useAppData } from "@/lib/useAppData";
 
 const BRANCHES = ["All", "Computer Science", "Electrical Engineering", "Information Technology", "Mechanical Engineering", "Civil Engineering"];
 const INDUSTRIES = ["All", "Technology", "Finance", "Healthcare", "Manufacturing", "Consulting", "Fintech", "AI Research"];
 const YEARS = ["All", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022"];
 
 export default function AlumniPage() {
+  const { data } = useAppData();
+  const alumni = data.alumni;
   const [query, setQuery] = useState("");
   const [branch, setBranch] = useState("All");
   const [industry, setIndustry] = useState("All");
@@ -19,7 +20,7 @@ export default function AlumniPage() {
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
-  const filtered = MOCK_ALUMNI.filter((a) => {
+  const filtered = alumni.filter((a) => {
     const q = query.toLowerCase();
     const matchesQ =
       !q ||
@@ -51,7 +52,7 @@ export default function AlumniPage() {
           Discover Alumni
         </h1>
         <p className="mt-1" style={{ color: "rgba(255,255,255,0.45)" }}>
-          Connect with {MOCK_ALUMNI.length.toLocaleString()} verified alumni from your institution
+          Connect with {alumni.length.toLocaleString()} verified alumni from your institution
         </p>
       </motion.div>
 

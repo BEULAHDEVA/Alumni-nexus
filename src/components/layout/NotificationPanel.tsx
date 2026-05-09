@@ -1,7 +1,7 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
 import { useUIStore } from "@/store";
-import { MOCK_NOTIFICATIONS } from "@/lib/mockData";
+import { useAppData } from "@/lib/useAppData";
 import { Bell, Check, MessageSquare, Calendar, Briefcase, Book } from "lucide-react";
 import { timeAgo } from "@/lib/utils";
 import type { NotifType } from "@/types";
@@ -18,6 +18,8 @@ const ICONS: Record<NotifType, React.ReactNode> = {
 
 export default function NotificationPanel() {
   const { notificationPanelOpen, toggleNotificationPanel } = useUIStore();
+  const { data } = useAppData();
+  const notifications = data.notifications;
 
   return (
     <AnimatePresence>
@@ -56,13 +58,13 @@ export default function NotificationPanel() {
                 className="text-xs px-2 py-0.5 rounded-full"
                 style={{ background: "rgba(0,212,200,0.15)", color: "#00D4C8" }}
               >
-                {MOCK_NOTIFICATIONS.filter((n) => !n.isRead).length} new
+                {notifications.filter((n) => !n.isRead).length} new
               </span>
             </div>
 
             {/* List */}
             <div className="overflow-y-auto" style={{ maxHeight: "400px" }}>
-              {MOCK_NOTIFICATIONS.map((n, i) => (
+              {notifications.map((n, i) => (
                 <motion.div
                   key={n.id}
                   initial={{ opacity: 0, x: 20 }}

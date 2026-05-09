@@ -8,6 +8,7 @@ interface KPICardProps {
   value: number | string;
   suffix?: string;
   prefix?: string;
+  displayValue?: string;
   change?: number;
   icon: LucideIcon;
   iconColor: string;
@@ -21,6 +22,7 @@ export default function KPICard({
   value,
   suffix = "",
   prefix = "",
+  displayValue,
   change,
   icon: Icon,
   iconColor,
@@ -66,7 +68,7 @@ export default function KPICard({
           value={typeof value === "number" ? value : 0}
           prefix={prefix}
           suffix={suffix}
-          displayValue={typeof value === "string" ? value : undefined}
+          displayValue={displayValue || (typeof value === "string" ? value : undefined)}
           animate={animate}
         />
       </div>

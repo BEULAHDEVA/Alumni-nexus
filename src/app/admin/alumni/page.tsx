@@ -1,18 +1,20 @@
 "use client";
 import { motion } from "framer-motion";
 import { CheckCircle, XCircle, Clock, Upload, Download, Search, RefreshCw, Eye } from "lucide-react";
-import { MOCK_ALUMNI } from "@/lib/mockData";
+import { useAppData } from "@/lib/useAppData";
 import { useState } from "react";
 import { getInitials, getAvatarColor } from "@/lib/utils";
 
 const STATUSES = ["ALL", "PENDING", "UNDER_REVIEW", "VERIFIED", "REJECTED"] as const;
 
 export default function AdminAlumniPage() {
+  const { data } = useAppData();
+  const alumni = data.alumni;
   const [statusFilter, setStatusFilter] = useState<typeof STATUSES[number]>("ALL");
   const [search, setSearch] = useState("");
   const [importing, setImporting] = useState(false);
 
-  const filtered = MOCK_ALUMNI.filter((a) => {
+  const filtered = alumni.filter((a) => {
     const q = search.toLowerCase();
     const matchQ = !q || `${a.user.profile.firstName} ${a.user.profile.lastName}`.toLowerCase().includes(q) || a.user.email.toLowerCase().includes(q);
     const matchStatus = statusFilter === "ALL" || a.verificationStatus === statusFilter;
@@ -82,10 +84,10 @@ export default function AdminAlumniPage() {
       {/* Stats */}
       <div className="grid grid-cols-4 gap-4">
         {[
-          { label: "Total", count: MOCK_ALUMNI.length, color: "rgba(255,255,255,0.6)" },
-          { label: "Verified", count: MOCK_ALUMNI.filter((a) => a.verificationStatus === "VERIFIED").length, color: "#22C55E" },
-          { label: "Pending", count: MOCK_ALUMNI.filter((a) => a.verificationStatus === "PENDING").length, color: "#F59E0B" },
-          { label: "Rejected", count: MOCK_ALUMNI.filter((a) => a.verificationStatus === "REJECTED").length, color: "#EF4444" },
+          { label: "Total", count: alumni.length, color: "rgba(255,255,255,0.6)" },
+          { label: "Verified", count: alumni.filter((a) => a.verificationStatus === "VERIFIED").length, color: "#22C55E" },
+          { label: "Pending", count: alumni.filter((a) => a.verificationStatus === "PENDING").length, color: "#F59E0B" },
+          { label: "Rejected", count: alumni.filter((a) => a.verificationStatus === "REJECTED").length, color: "#EF4444" },
         ].map(({ label, count, color }) => (
           <div key={label} className="p-4 rounded-xl text-center" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
             <p className="text-2xl font-extrabold" style={{ color, fontFamily: "Syne, sans-serif" }}>{count}</p>

@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { CheckCircle, MapPin, Building2, GraduationCap, MessageCircle, Users, ExternalLink } from "lucide-react";
+import { CheckCircle, MapPin, Building2, GraduationCap, MessageCircle, Users } from "lucide-react";
 import type { AlumniProfile } from "@/types";
 import { getInitials, getAvatarColor } from "@/lib/utils";
 import { useState } from "react";
@@ -15,7 +15,7 @@ export default function AlumniCard({ alumni, index = 0 }: AlumniCardProps) {
   const [hovered, setHovered] = useState(false);
   const router = useRouter();
   const { profile } = alumni.user;
-  const isOnline = Math.random() > 0.5;
+  const isOnline = alumni.id.charCodeAt(alumni.id.length - 1) % 2 === 0;
 
   return (
     <motion.div
