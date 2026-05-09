@@ -13,6 +13,7 @@ export default function CandidateRankingPage() {
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
+  const [lastScore, setLastScore] = useState<StudentCandidate | null>(null);
 
   const students = useMemo(() => {
     const q = query.toLowerCase();
@@ -38,13 +39,15 @@ export default function CandidateRankingPage() {
 
     try {
       const response = await fetch("/api/candidate-rankings", { method: "POST", body: formData });
-      if (!response.ok) throw new Error("Upload failed");
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Upload failed");
       await refresh();
       setCandidateName("");
       setFile(null);
+      setLastScore(payload.candidate || null);
       setMessage("Document scored and ranking updated.");
-    } catch {
-      setMessage("Could not score this document. Try a text, CSV, or resume-style file.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not score this document. Try a PDF, DOCX, TXT, CSV, or resume-style file.");
     } finally {
       setUploading(false);
     }
@@ -85,7 +88,7 @@ export default function CandidateRankingPage() {
           <input
             value={candidateName}
             onChange={(event) => setCandidateName(event.target.value)}
-            placeholder="Student name"
+            placeholder="Student name, e.g. Beulah d"
             className="input-dark"
           />
 
@@ -95,13 +98,17 @@ export default function CandidateRankingPage() {
           >
             <input
               type="file"
-              accept=".txt,.csv,.md,.json,.rtf"
+              accept=".pdf,.doc,.docx,.txt,.csv,.md,.json,.rtf"
               className="hidden"
-              onChange={(event) => setFile(event.target.files?.[0] || null)}
+              onChange={(event) => {
+                setFile(event.target.files?.[0] || null);
+                setLastScore(null);
+                setMessage("");
+              }}
             />
             <FileUp size={34} className="mx-auto mb-3" style={{ color: "#00D4C8" }} />
             <p className="font-semibold">{file ? file.name : "Choose document"}</p>
-            <p className="text-xs mt-1" style={{ color: "rgba(255,255,255,0.35)" }}>The backend reads the document and calculates a score.</p>
+            <p className="text-xs mt-1" style={{ color: "rgba(255,255,255,0.35)" }}>Supports PDF, DOC, DOCX, TXT, CSV, MD, JSON, and RTF resumes.</p>
           </label>
 
           <button disabled={uploading} className="w-full btn-primary py-3 rounded-xl flex items-center justify-center gap-2 disabled:opacity-60">
@@ -110,6 +117,22 @@ export default function CandidateRankingPage() {
           </button>
 
           {message && <p className="text-sm" style={{ color: message.includes("updated") ? "#22C55E" : "#F59E0B" }}>{message}</p>}
+
+          {lastScore && (
+            <div className="rounded-2xl p-5" style={{ background: "rgba(34,197,94,0.1)", border: "1px solid rgba(34,197,94,0.25)" }}>
+              <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "#22C55E" }}>Your Resume Score</p>
+              <div className="flex items-end justify-between gap-3">
+                <div>
+                  <h3 className="font-bold">{lastScore.name}</h3>
+                  <p className="text-xs mt-1" style={{ color: "rgba(255,255,255,0.5)" }}>Rank #{lastScore.rank} · {lastScore.status}</p>
+                </div>
+                <p className="text-4xl font-extrabold" style={{ color: "#22C55E", fontFamily: "Syne, sans-serif" }}>{lastScore.score}</p>
+              </div>
+              <div className="mt-4 h-2 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.1)" }}>
+                <div className="h-full rounded-full" style={{ width: `${lastScore.score}%`, background: "linear-gradient(90deg,#00D4C8,#22C55E)" }} />
+              </div>
+            </div>
+          )}
         </motion.form>
 
         <div className="space-y-5">

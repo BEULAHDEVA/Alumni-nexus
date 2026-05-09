@@ -866,7 +866,7 @@
     "totalAlumni": 6,
     "verifiedAlumni": 5,
     "activeUsers": 3421,
-    "newRegistrations": 50,
+    "newRegistrations": 51,
     "totalEvents": 4,
     "activeJobs": 4,
     "mentoringSessions": 2,
@@ -982,6 +982,45 @@
   ],
   "students": [
     {
+      "id": "st-upload-1778321766992",
+      "name": "Uploaded Candidate 51",
+      "email": "uploaded.candidate.51@iitb.ac.in",
+      "rollNumber": "UP766992",
+      "degree": "B.Tech",
+      "branch": "Mechanical Engineering",
+      "year": 4,
+      "graduationYear": 2026,
+      "gpa": 9.9,
+      "skills": [
+        "Python",
+        "Java",
+        "SQL",
+        "Machine Learning",
+        "CAD",
+        "Cloud Computing"
+      ],
+      "interests": [
+        "Jobs",
+        "Mentoring",
+        "Career Readiness"
+      ],
+      "projects": 5,
+      "internships": 3,
+      "certifications": 1,
+      "publications": 0,
+      "hackathons": 3,
+      "leadershipRoles": 3,
+      "attendance": 90,
+      "location": "Mumbai",
+      "documentName": "beulah resume.pdf",
+      "documentSummary": "beulah resume.pdf application/pdf resume pdf project internship skills education certification leadership   %PDF-1.4 % 1 0 obj << /Type /Catalog /Version /1.4 /Pages 2 0 R /Metadata 3 0 R /StructTreeRoot 4 0 R /MarkInfo ",
+      "createdAt": "2026-05-09T10:16:06.986Z",
+      "score": 100,
+      "rank": 1,
+      "status": "SHORTLISTED",
+      "updatedAt": "2026-05-09T10:16:06.986Z"
+    },
+    {
       "id": "st-030",
       "name": "Siddharth Khan",
       "email": "siddharth.khan30@iitb.ac.in",
@@ -1013,7 +1052,7 @@
       "location": "Chennai",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 100,
-      "rank": 1,
+      "rank": 2,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1049,7 +1088,7 @@
       "location": "Bangalore",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 100,
-      "rank": 2,
+      "rank": 3,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1085,7 +1124,7 @@
       "location": "Kolkata",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 100,
-      "rank": 3,
+      "rank": 4,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1123,7 +1162,7 @@
       "documentSummary": "Seeded academic profile with projects, internships, skills, and achievements.",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 100,
-      "rank": 4,
+      "rank": 5,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1159,7 +1198,7 @@
       "location": "Hyderabad",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 100,
-      "rank": 5,
+      "rank": 6,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1195,7 +1234,7 @@
       "location": "Ahmedabad",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 100,
-      "rank": 6,
+      "rank": 7,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1231,7 +1270,7 @@
       "location": "Kolkata",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 100,
-      "rank": 7,
+      "rank": 8,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1269,7 +1308,7 @@
       "documentSummary": "Seeded academic profile with projects, internships, skills, and achievements.",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 100,
-      "rank": 8,
+      "rank": 9,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1305,7 +1344,7 @@
       "location": "Pune",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 100,
-      "rank": 9,
+      "rank": 10,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1341,7 +1380,7 @@
       "location": "Ahmedabad",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 100,
-      "rank": 10,
+      "rank": 11,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1377,7 +1416,7 @@
       "location": "Hyderabad",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 100,
-      "rank": 11,
+      "rank": 12,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1413,7 +1452,7 @@
       "location": "Hyderabad",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 100,
-      "rank": 12,
+      "rank": 13,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1449,7 +1488,7 @@
       "location": "Ahmedabad",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 100,
-      "rank": 13,
+      "rank": 14,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1487,7 +1526,7 @@
       "documentSummary": "Seeded academic profile with projects, internships, skills, and achievements.",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 99,
-      "rank": 14,
+      "rank": 15,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1523,7 +1562,7 @@
       "location": "Pune",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 99,
-      "rank": 15,
+      "rank": 16,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1561,7 +1600,7 @@
       "documentSummary": "Seeded academic profile with projects, internships, skills, and achievements.",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 97,
-      "rank": 16,
+      "rank": 17,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1597,7 +1636,7 @@
       "location": "Hyderabad",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 96,
-      "rank": 17,
+      "rank": 18,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1633,7 +1672,7 @@
       "location": "Bangalore",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 93,
-      "rank": 18,
+      "rank": 19,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1671,7 +1710,7 @@
       "documentSummary": "Seeded academic profile with projects, internships, skills, and achievements.",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 92,
-      "rank": 19,
+      "rank": 20,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1707,7 +1746,7 @@
       "location": "Kolkata",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 90,
-      "rank": 20,
+      "rank": 21,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1743,7 +1782,7 @@
       "location": "Bangalore",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 89,
-      "rank": 21,
+      "rank": 22,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1779,7 +1818,7 @@
       "location": "Kolkata",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 89,
-      "rank": 22,
+      "rank": 23,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1815,7 +1854,7 @@
       "location": "Ahmedabad",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 89,
-      "rank": 23,
+      "rank": 24,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1851,7 +1890,7 @@
       "location": "Pune",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 88,
-      "rank": 24,
+      "rank": 25,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1889,7 +1928,7 @@
       "documentSummary": "Seeded academic profile with projects, internships, skills, and achievements.",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 88,
-      "rank": 25,
+      "rank": 26,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1927,7 +1966,7 @@
       "documentSummary": "Seeded academic profile with projects, internships, skills, and achievements.",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 87,
-      "rank": 26,
+      "rank": 27,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -1963,7 +2002,7 @@
       "location": "Delhi",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 87,
-      "rank": 27,
+      "rank": 28,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2001,7 +2040,7 @@
       "documentSummary": "Seeded academic profile with projects, internships, skills, and achievements.",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 86,
-      "rank": 28,
+      "rank": 29,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2037,7 +2076,7 @@
       "location": "Ahmedabad",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 86,
-      "rank": 29,
+      "rank": 30,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2073,7 +2112,7 @@
       "location": "Chennai",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 86,
-      "rank": 30,
+      "rank": 31,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2109,7 +2148,7 @@
       "location": "Bangalore",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 86,
-      "rank": 31,
+      "rank": 32,
       "status": "SHORTLISTED",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2145,7 +2184,7 @@
       "location": "Delhi",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 85,
-      "rank": 32,
+      "rank": 33,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2183,7 +2222,7 @@
       "documentSummary": "Seeded academic profile with projects, internships, skills, and achievements.",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 84,
-      "rank": 33,
+      "rank": 34,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2219,7 +2258,7 @@
       "location": "Mumbai",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 83,
-      "rank": 34,
+      "rank": 35,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2255,7 +2294,7 @@
       "location": "Chennai",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 82,
-      "rank": 35,
+      "rank": 36,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2291,7 +2330,7 @@
       "location": "Pune",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 82,
-      "rank": 36,
+      "rank": 37,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2327,7 +2366,7 @@
       "location": "Mumbai",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 81,
-      "rank": 37,
+      "rank": 38,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2365,7 +2404,7 @@
       "documentSummary": "Seeded academic profile with projects, internships, skills, and achievements.",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 80,
-      "rank": 38,
+      "rank": 39,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2401,7 +2440,7 @@
       "location": "Delhi",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 79,
-      "rank": 39,
+      "rank": 40,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2439,7 +2478,7 @@
       "documentSummary": "Seeded academic profile with projects, internships, skills, and achievements.",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 79,
-      "rank": 40,
+      "rank": 41,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2475,7 +2514,7 @@
       "location": "Chennai",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 78,
-      "rank": 41,
+      "rank": 42,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2511,7 +2550,7 @@
       "location": "Mumbai",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 77,
-      "rank": 42,
+      "rank": 43,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2547,7 +2586,7 @@
       "location": "Mumbai",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 77,
-      "rank": 43,
+      "rank": 44,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2583,7 +2622,7 @@
       "location": "Bangalore",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 76,
-      "rank": 44,
+      "rank": 45,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2619,7 +2658,7 @@
       "location": "Chennai",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 76,
-      "rank": 45,
+      "rank": 46,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2655,7 +2694,7 @@
       "location": "Kolkata",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 76,
-      "rank": 46,
+      "rank": 47,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2691,7 +2730,7 @@
       "location": "Mumbai",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 76,
-      "rank": 47,
+      "rank": 48,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2727,7 +2766,7 @@
       "location": "Delhi",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 75,
-      "rank": 48,
+      "rank": 49,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2763,7 +2802,7 @@
       "location": "Delhi",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 70,
-      "rank": 49,
+      "rank": 50,
       "status": "READY",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     },
@@ -2801,7 +2840,7 @@
       "documentSummary": "Seeded academic profile with projects, internships, skills, and achievements.",
       "createdAt": "2026-05-09T10:01:29.679Z",
       "score": 55,
-      "rank": 50,
+      "rank": 51,
       "status": "REVIEW",
       "updatedAt": "2026-05-09T10:01:29.679Z"
     }
